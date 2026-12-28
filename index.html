@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form 3: Productivity Tools - Intermediate Spreadsheets (3.3.1.1) - Prepared By Mr. Katongo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #ecfdf5; }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .scrolling-container { width: 100%; overflow: hidden; background: #059669; color: white; padding: 12px 0; position: fixed; top: 0; left: 0; z-index: 50; white-space: nowrap; }
+        .scrolling-text { display: inline-block; animation: scrollText 15s linear infinite; font-weight: 800; text-transform: uppercase; }
+        @keyframes rotateTitle { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .rotating-section { display: flex; justify-content: center; margin-top: 3rem; margin-bottom: 1.5rem; }
+        .rotating-text { display: inline-block; animation: rotateTitle 15s linear infinite; transform-origin: center; }
+        .selected { border-color: #059669 !important; background-color: #d1fae5 !important; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; border-radius: 0 !important; }
+            .scrolling-container, .rotating-section { display: none !important; }
+        }
+    </style>
+</head>
+<body class="p-4 pt-24 min-h-screen flex flex-col items-center">
+    <div class="scrolling-container no-print">
+        <div class="scrolling-text">Prepared By Mr. Katongo • Form 3 ICT: Productivity Tools - Intermediate Spreadsheets (3.3.1.1) • Knowledge Is Power • Prepared By Mr. Katongo</div>
+    </div>
+
+    <div class="max-w-3xl w-full">
+        <div id="reg-box" class="bg-white p-10 rounded-[40px] shadow-2xl border border-emerald-100 no-print">
+            <h2 class="text-2xl font-black text-emerald-950 mb-2 uppercase text-center">Productivity Tools: Intermediate Spreadsheets</h2>
+            <p class="text-center font-black text-emerald-600 uppercase tracking-[0.2em] text-[12px] mb-8">FORM 3 ICT • COMPETENCE 3.3.1.1</p>
+
+            <h3 class="text-xl font-black text-slate-700 mb-4 uppercase">Pupil's Registration</h3>
+            <p class="text-xs text-slate-400 mb-4 font-bold uppercase tracking-widest">* Name is required to start</p>
+
+            <input type="text" id="sName" oninput="validate()" placeholder="Enter Full Name (Required)" class="w-full p-4 mb-4 border rounded-2xl outline-none focus:ring-4 focus:ring-emerald-100 transition">
+            <input type="text" id="sId" oninput="validate()" placeholder="Enter Pupil's ID Number (Optional)" class="w-full p-4 mb-6 border rounded-2xl outline-none focus:ring-4 focus:ring-emerald-100 transition">
+
+            <button onclick="start()" id="startB" disabled class="w-full bg-emerald-600 text-white py-5 rounded-2xl font-black opacity-30 shadow-lg uppercase tracking-widest transition-all">Begin Assessment</button>
+        </div>
+
+        <div id="quiz-box" class="hidden bg-white p-10 rounded-[40px] shadow-2xl border border-emerald-100 no-print">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div class="bg-emerald-50 px-4 py-2 rounded-full border border-emerald-100"><span id="timer" class="font-black text-emerald-700">00:00</span></div>
+                <span id="prog" class="text-xs font-black text-slate-400 uppercase tracking-widest"></span>
+            </div>
+            <h2 id="qText" class="text-2xl font-bold text-slate-800 mb-10 leading-tight"></h2>
+            <div id="opts" class="space-y-4"></div>
+            <div class="flex justify-end mt-10">
+                <button id="nextB" disabled class="bg-emerald-600 text-white px-12 py-4 rounded-2xl font-black shadow-lg disabled:opacity-20 uppercase tracking-widest">Next Question</button>
+            </div>
+        </div>
+
+        <div id="res-box" class="hidden space-y-8">
+            <div class="bg-white p-10 rounded-[40px] shadow-2xl border-b-[12px] border-emerald-600 print-card">
+                <h2 class="text-3xl font-black text-slate-800 text-center uppercase mb-1 tracking-tight">Official ICT Report</h2>
+                <p class="text-center font-black text-emerald-600 uppercase tracking-[0.2em] text-[10px] mb-1">TOPIC: 3.3 PRODUCTIVITY TOOLS (3.3.1.1)</p>
+                <p class="text-center font-black text-emerald-600 uppercase tracking-[0.2em] text-[10px] mb-8">Approved By Mr. Katongo</p>
+
+                <div class="grid grid-cols-2 gap-4 mb-8 bg-slate-50 p-6 rounded-3xl border border-emerald-100">
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pupil's Name:</p><p id="rn" class="font-black text-slate-800 text-lg"></p></div>
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pupil's ID Number:</p><p id="ri" class="font-black text-slate-800 text-lg"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Attempt(s):</p><p id="ra" class="font-black text-emerald-600"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Time Taken:</p><p id="rt" class="font-black text-slate-800"></p></div>
+                </div>
+
+                <div class="text-center py-4">
+                    <p class="text-7xl font-black text-emerald-600 mb-2"><span id="pct"></span>%</p>
+                    <p class="text-xl font-bold text-slate-700 uppercase">Total Marks: <span id="raw"></span></p>
+                    <p id="grade" class="mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest"></p>
+                    <p id="auto-status" class="mt-4 text-[10px] font-bold text-slate-400 uppercase italic">Processing The Results...</p>
+                </div>
+
+                <div class="mt-8 p-6 bg-emerald-50 rounded-3xl border border-emerald-100 italic">
+                    <p class="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-2">Teacher's Remarks:</p>
+                    <p id="remarks" class="text-slate-700 font-semibold leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10 no-print">
+                    <button id="submitBtn" onclick="submitToSheets()" class="bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all">Manual Submit</button>
+                    <button onclick="window.print()" class="bg-emerald-600 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Print Report / PDF</button>
+                    <button onclick="restart()" class="bg-slate-800 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Retake Quiz</button>
+                </div>
+
+                <!-- Hidden affiliate banner (shown only after quiz finishes, hidden on retake & print) -->
+                <div id="affiliate-banner" class="hidden mt-8 p-6 bg-emerald-50 rounded-3xl border border-emerald-100 text-center no-print">
+                    <p class="text-sm font-bold text-slate-700 mb-3">
+                        For Teachers &amp; Business Owners: Promoting a school, tutoring service, or shop online?
+                    </p>
+                    <a href="https://getstartedtiktok.partnerlinks.io/egmrswqbskhx"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block bg-slate-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-800 transition-all">
+                        Get Started with TikTok Ads
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-[40px] shadow-xl border border-emerald-100 print-card">
+                <h3 class="text-xl font-black text-slate-800 mb-8 border-b pb-4">Performance Review</h3>
+                <div id="revList" class="space-y-6"></div>
+                <div class="mt-12 pt-8 border-t text-center">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Form 3 ICT • Prepared By Mr. Katongo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="rotating-section no-print">
+        <div class="rotating-text bg-white px-10 py-5 rounded-full shadow-lg border-2 border-emerald-100 font-black text-emerald-700 uppercase text-xs tracking-widest">Prepared By Mr. Katongo</div>
+    </footer>
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 no-print">&copy; <span id="copyYear">2026</span> Prepared By Mr. Katongo</p>
+
+    <script>
+        const data = [
+            {
+                question: "Which spreadsheet function looks up a value in the first column of a table and returns a matching value from a specified column to the right?",
+                correctText: "VLOOKUP",
+                rationale: "VLOOKUP searches vertically down the first column of a lookup range and retrieves data from a column on the same row, including from a separate sheet.",
+                answerOptions: [
+                    {text: "VLOOKUP", isCorrect: true},
+                    {text: "TRANSPOSE", isCorrect: false},
+                    {text: "COUNTBLANK", isCorrect: false},
+                    {text: "SHEETLOCK", isCorrect: false}
+                ]
+            },
+            {
+                question: "How do INDEX and MATCH work together when retrieving data from a separate sheet?",
+                correctText: "MATCH finds the position of a lookup value, and INDEX returns the value at that position from a target range.",
+                rationale: "Combining INDEX and MATCH looks up rows or columns flexibly without requiring the lookup key to sit in the leftmost column.",
+                answerOptions: [
+                    {text: "MATCH finds the position of a lookup value, and INDEX returns the value at that position from a target range.", isCorrect: true},
+                    {text: "INDEX deletes duplicate sheets, and MATCH protects passwords.", isCorrect: false},
+                    {text: "MATCH converts numbers into scatter plots automatically.", isCorrect: false},
+                    {text: "INDEX locks every cell in the workbook against editing.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What is the purpose of CONCATENATE in an intermediate spreadsheet?",
+                correctText: "To join text strings or cell values together into a single combined text result.",
+                rationale: "CONCATENATE combines text from multiple cells or strings—such as a learner's first name, surname, or ID—into one cell.",
+                answerOptions: [
+                    {text: "To join text strings or cell values together into a single combined text result.", isCorrect: true},
+                    {text: "To rotate a vertical column into a horizontal row.", isCorrect: false},
+                    {text: "To create a three-dimensional bubble chart.", isCorrect: false},
+                    {text: "To remove gridlines from the entire sheet.", isCorrect: false}
+                ]
+            },
+            {
+                question: "When using VLOOKUP or INDEX/MATCH to pull records from another sheet in the workbook, what is important?",
+                correctText: "Referencing the separate sheet name and cell range accurately and locking fixed ranges when needed.",
+                rationale: "Cross-sheet formulas must point to the right sheet and range so copying the formula down rows does not shift the lookup table off-target.",
+                answerOptions: [
+                    {text: "Referencing the separate sheet name and cell range accurately and locking fixed ranges when needed.", isCorrect: true},
+                    {text: "Deleting the source sheet immediately after typing the formula.", isCorrect: false},
+                    {text: "Typing every number manually without using cell references.", isCorrect: false},
+                    {text: "Merging every column header into one single cell.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Why do analysts create a Pivot Table when working with a large dataset?",
+                correctText: "To summarize, group, and aggregate large volumes of data quickly by category or field.",
+                rationale: "Pivot tables let you summarize totals, counts, or averages across categories without manually rewriting complex formulas for each group.",
+                answerOptions: [
+                    {text: "To summarize, group, and aggregate large volumes of data quickly by category or field.", isCorrect: true},
+                    {text: "To permanently erase rows that contain text.", isCorrect: false},
+                    {text: "To convert a spreadsheet into a plain text document.", isCorrect: false},
+                    {text: "To stop formulas from recalculating.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Which visualization formats are included for presenting spreadsheet data?",
+                correctText: "Charts, scatter plots, and bubble charts",
+                rationale: "Standard charts, scatter plots, and bubble charts help display comparisons, relationships between two variables, and multi-dimensional values.",
+                answerOptions: [
+                    {text: "Charts, scatter plots, and bubble charts", isCorrect: true},
+                    {text: "Audio waveforms, MP3 tags, and video codecs", isCorrect: false},
+                    {text: "BIOS menus, boot sectors, and CMOS batteries", isCorrect: false},
+                    {text: "HTML tags, CSS selectors, and DNS records", isCorrect: false}
+                ]
+            },
+            {
+                question: "When is a scatter plot especially useful in data presentation?",
+                correctText: "When plotting pairs of numerical values to examine correlation or distribution between two variables.",
+                rationale: "Scatter plots place data points along horizontal and vertical numerical axes to show patterns or relationships between two variables.",
+                answerOptions: [
+                    {text: "When plotting pairs of numerical values to examine correlation or distribution between two variables.", isCorrect: true},
+                    {text: "When locking a worksheet with a password.", isCorrect: false},
+                    {text: "When joining two text strings into a sentence.", isCorrect: false},
+                    {text: "When rotating a row into a column.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What does a bubble chart add beyond a standard two-variable scatter plot?",
+                correctText: "A third numerical dimension represented by the size of each bubble.",
+                rationale: "In a bubble chart, x and y positions show two variables while bubble size represents a third quantitative value.",
+                answerOptions: [
+                    {text: "A third numerical dimension represented by the size of each bubble.", isCorrect: true},
+                    {text: "Automatic protection against power outages.", isCorrect: false},
+                    {text: "Spellchecking for word processor paragraphs.", isCorrect: false},
+                    {text: "Permanent deletion of unformatted rows.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What is conditional formatting used for in a spreadsheet?",
+                correctText: "Automatically changing cell styling—such as fill or text color—when data meets specified conditions.",
+                rationale: "Conditional formatting highlights cells that satisfy rules or complex conditions so exceptions, thresholds, or patterns stand out visually.",
+                answerOptions: [
+                    {text: "Automatically changing cell styling—such as fill or text color—when data meets specified conditions.", isCorrect: true},
+                    {text: "Retrieving values from another sheet by row index.", isCorrect: false},
+                    {text: "Converting a workbook into a PDF file.", isCorrect: false},
+                    {text: "Increasing the physical storage capacity of a hard drive.", isCorrect: false}
+                ]
+            },
+            {
+                question: "How can you highlight data based on complex conditions in conditional formatting?",
+                correctText: "By using custom formula rules or combined criteria rather than a single basic rule.",
+                rationale: "Formula-driven conditional formatting lets you evaluate multiple cells or compound conditions before applying formatting.",
+                answerOptions: [
+                    {text: "By using custom formula rules or combined criteria rather than a single basic rule.", isCorrect: true},
+                    {text: "By hiding the column containing the data.", isCorrect: false},
+                    {text: "By typing colors into a separate sheet without rules.", isCorrect: false},
+                    {text: "By turning off gridlines on the sheet.", isCorrect: false}
+                ]
+            },
+            {
+                question: "How do you perform trend analysis using data visualization techniques?",
+                correctText: "By plotting time-ordered or sequential data in a chart or trend view to spot upward, downward, or seasonal movement.",
+                rationale: "Visualizing ordered data makes directional movement and rate changes easier to interpret than scanning raw tables.",
+                answerOptions: [
+                    {text: "By plotting time-ordered or sequential data in a chart or trend view to spot upward, downward, or seasonal movement.", isCorrect: true},
+                    {text: "By deleting older dates so only one number remains.", isCorrect: false},
+                    {text: "By locking all cells without entering values.", isCorrect: false},
+                    {text: "By using CONCATENATE to average numbers.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What does linking sheets mean in intermediate spreadsheet work?",
+                correctText: "Creating formulas that reference cells or ranges on another worksheet so updates flow across sheets.",
+                rationale: "Linking sheets connects summary tables or dashboards to source sheets so changes in source data update linked results.",
+                answerOptions: [
+                    {text: "Creating formulas that reference cells or ranges on another worksheet so updates flow across sheets.", isCorrect: true},
+                    {text: "Gluing two printed pages together with adhesive tape.", isCorrect: false},
+                    {text: "Renaming every worksheet to the same name.", isCorrect: false},
+                    {text: "Removing all formulas and pasting static numbers.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Why do spreadsheet users lock sheets or protect cells?",
+                correctText: "To prevent accidental edits or deletion of formulas, headers, or key data.",
+                rationale: "Locking a sheet protects critical formulas and structure from unintended changes while keeping intended inputs safe.",
+                answerOptions: [
+                    {text: "To prevent accidental edits or deletion of formulas, headers, or key data.", isCorrect: true},
+                    {text: "To make VLOOKUP and INDEX/MATCH stop working.", isCorrect: false},
+                    {text: "To shrink chart titles to zero font size.", isCorrect: false},
+                    {text: "To bypass saving the workbook.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What does transposing cells do in a spreadsheet?",
+                correctText: "Switches the orientation of data—such as turning a horizontal row into a vertical column or vice versa.",
+                rationale: "Transposing reorients data from rows to columns or columns to rows to match the layout required for analysis or display.",
+                answerOptions: [
+                    {text: "Switches the orientation of data—such as turning a horizontal row into a vertical column or vice versa.", isCorrect: true},
+                    {text: "Encrypts the spreadsheet with a 256-bit network key.", isCorrect: false},
+                    {text: "Creates a pivot table from an empty range.", isCorrect: false},
+                    {text: "Replaces all text with currency symbols.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Suppose Sheet 1 lists Learner IDs and marks, and Sheet 2 lists Learner IDs and classes. Which approach retrieves each learner's class onto Sheet 1?",
+                correctText: "Use VLOOKUP or INDEX/MATCH matching the Learner ID against the table on Sheet 2.",
+                rationale: "Matching the shared Learner ID across sheets retrieves the corresponding class from Sheet 2 accurately.",
+                answerOptions: [
+                    {text: "Use VLOOKUP or INDEX/MATCH matching the Learner ID against the table on Sheet 2.", isCorrect: true},
+                    {text: "Use conditional formatting with no lookup criteria.", isCorrect: false},
+                    {text: "Insert a bubble chart without selecting any cells.", isCorrect: false},
+                    {text: "Lock the sheet before entering any lookup formula.", isCorrect: false}
+                ]
+            },
+            {
+                question: "If you have separate cells for Surname (A2) and First Name (B2) and want 'Katongo, Chanda' in C2, which function helps build that text?",
+                correctText: "CONCATENATE",
+                rationale: "CONCATENATE joins cell values and separator text (like ', ') into a single combined string.",
+                answerOptions: [
+                    {text: "CONCATENATE", isCorrect: true},
+                    {text: "BUBBLE", isCorrect: false},
+                    {text: "LOCKSHEET", isCorrect: false},
+                    {text: "PIVOTGRID", isCorrect: false}
+                ]
+            },
+            {
+                question: "When analyzing a large sales or score dataset in a Pivot Table, what happens if you drag a field into Rows and another into Values?",
+                correctText: "The data is grouped by the row field and summarized numerically by the value field.",
+                rationale: "Rows define the grouping categories while Values compute summaries such as sums, counts, or averages.",
+                answerOptions: [
+                    {text: "The data is grouped by the row field and summarized numerically by the value field.", isCorrect: true},
+                    {text: "The spreadsheet closes without saving changes.", isCorrect: false},
+                    {text: "All numeric values are converted into row headers.", isCorrect: false},
+                    {text: "Conditional formatting rules are permanently deleted.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Why is combining a chart with clear labels and titles important in trend analysis?",
+                correctText: "It helps readers accurately interpret what the trend line or bars represent over time.",
+                rationale: "Clear titles, axis labels, and legends prevent misreading trends when presenting data to others.",
+                answerOptions: [
+                    {text: "It helps readers accurately interpret what the trend line or bars represent over time.", isCorrect: true},
+                    {text: "It hides the underlying dataset from the sheet.", isCorrect: false},
+                    {text: "It turns static numbers into volatile random values.", isCorrect: false},
+                    {text: "It disables sheet linking across tabs.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Before locking a worksheet that contains linked formulas, what should you verify?",
+                correctText: "That formulas are tested and working properly, and that cells meant to stay unlocked are set appropriately.",
+                rationale: "Testing formulas first and setting cell lock states intentionally ensures the protected sheet behaves as expected.",
+                answerOptions: [
+                    {text: "That formulas are tested and working properly, and that cells meant to stay unlocked are set appropriately.", isCorrect: true},
+                    {text: "That every formula contains a deliberate syntax error.", isCorrect: false},
+                    {text: "That all row and column headers are deleted.", isCorrect: false},
+                    {text: "That the file is saved with a blank name.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What demonstrates that Competence 3.3.1.1 ('Use functions for data analysis') is achieved?",
+                correctText: "Using spreadsheet functions and tools accurately to retrieve, organize, analyze, and present data.",
+                rationale: "Competence 3.3.1.1 focuses on applying spreadsheet functions and analytical features to examine and present data effectively[cite: 20].",
+                answerOptions: [
+                    {text: "Using spreadsheet functions and tools accurately to retrieve, organize, analyze, and present data.", isCorrect: true},
+                    {text: "Memorizing function names without knowing how to retrieve or analyze data.", isCorrect: false},
+                    {text: "Typing raw numbers without using functions or summaries.", isCorrect: false},
+                    {text: "Avoiding charts, lookups, and summaries completely.", isCorrect: false}
+                ]
+            }
+        ];
+
+        const currentYear = new Date().getFullYear();
+        document.getElementById('copyYear').innerText = currentYear > 2026 ? `2026–${currentYear}` : '2026';
+
+        let cur = 0, score = 0, history = [], t = 0, tInt, attempts = 0;
+        const iN = document.getElementById('sName'), iI = document.getElementById('sId'), sB = document.getElementById('startB');
+
+        function validate() {
+            const hasName = iN.value.trim().length > 0;
+            sB.disabled = !hasName;
+            sB.style.opacity = hasName ? '1' : '0.3';
+        }
+
+        function start() {
+            attempts++;
+            document.getElementById('reg-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            startTimer();
+            show();
+        }
+
+        function startTimer() {
+            clearInterval(tInt);
+            t = 0;
+            tInt = setInterval(() => {
+                t++;
+                let m = Math.floor(t / 60).toString().padStart(2, '0');
+                let s = (t % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function show() {
+            const q = data[cur];
+            document.getElementById('nextB').disabled = true;
+            document.getElementById('prog').innerText = `Question ${cur + 1} of ${data.length}`;
+            document.getElementById('qText').innerText = q.question;
+            const oD = document.getElementById('opts');
+            oD.innerHTML = '';
+
+            const shuffled = [...q.answerOptions].sort(() => Math.random() - 0.5);
+            shuffled.forEach(o => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-5 border-2 border-slate-100 rounded-3xl font-bold text-slate-700 transition hover:border-emerald-300";
+                b.innerText = o.text;
+                b.onclick = () => {
+                    Array.from(oD.children).forEach(c => c.classList.remove('selected'));
+                    b.classList.add('selected');
+                    b.dataset.c = o.isCorrect;
+                    b.dataset.t = o.text;
+                    document.getElementById('nextB').disabled = false;
+                };
+                oD.appendChild(b);
+            });
+        }
+
+        document.getElementById('nextB').onclick = () => {
+            const sel = document.querySelector('.selected');
+            const isC = sel.dataset.c === "true";
+            if (isC) score++;
+            history.push({ q: data[cur].question, u: sel.dataset.t, c: data[cur].correctText, r: data[cur].rationale, isC });
+            cur++;
+            if (cur < data.length) show(); else finish();
+        };
+
+        function finish() {
+            clearInterval(tInt);
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('res-box').classList.remove('hidden');
+            document.getElementById('affiliate-banner').classList.remove('hidden');
+
+            const p = Math.round((score / data.length) * 100);
+            const name = iN.value.trim();
+
+            let remText = "";
+            if (p === 100) remText = `Outstanding, ${name}! You have mastered intermediate spreadsheet functions, pivot tables, visualization, and sheet management.`;
+            else if (p >= 80) remText = `Excellent work, ${name}. You show strong competence in using spreadsheet functions and tools for data analysis.`;
+            else if (p >= 50) remText = `Well done, ${name}. You passed—review the rationales below to strengthen your lookup, pivot, formatting, and sheet skills.`;
+            else remText = `${name}, more practice on intermediate spreadsheets and data analysis functions is needed. Review the rationales below and retake the quiz.`;
+
+            document.getElementById('pct').innerText = p;
+            document.getElementById('raw').innerText = `${score} / ${data.length}`;
+            document.getElementById('rn').innerText = name;
+            document.getElementById('ri').innerText = iI.value.trim() || "N/A";
+            document.getElementById('ra').innerText = attempts;
+            document.getElementById('rt').innerText = document.getElementById('timer').innerText;
+            document.getElementById('remarks').innerText = remText;
+
+            const g = document.getElementById('grade');
+            g.innerText = p >= 50 ? "RESULT: PASSED" : "RESULT: FAILED, RETAKE QUIZ";
+            g.className = `mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest ${p >= 50 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+
+            const list = document.getElementById('revList');
+            list.innerHTML = '';
+            history.forEach((h, i) => {
+                const d = document.createElement('div');
+                d.className = `p-6 rounded-[30px] border-l-[10px] mb-4 ${h.isC ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`;
+                d.innerHTML = `
+                    <p class="font-black text-slate-800">${i + 1}. ${h.q}</p>
+                    <p class="text-xs mt-3"><b>Pupil's Choice:</b> ${h.u} ${h.isC ? '✅' : '❌'}</p>
+                    ${!h.isC ? `<p class="text-xs text-green-700"><b>Correct Answer:</b> ${h.c}</p>` : ''}
+                    <div class="mt-4 p-4 bg-white/60 rounded-2xl text-[10px] text-slate-600 border border-slate-100 italic">
+                        <b class="text-emerald-600 uppercase tracking-widest block mb-1">Mr. Katongo's Rationale:</b>${h.r}
+                    </div>`;
+                list.appendChild(d);
+            });
+
+            // AUTOMATIC SUBMISSION TO GOOGLE SHEETS
+            submitToSheets(true);
+        }
+
+        function submitToSheets(isAuto = false) {
+            const btn = document.getElementById('submitBtn');
+            const statusEl = document.getElementById('auto-status');
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzgT05HBRdUdtZNJMrbs6674BaAqC3NTOpdEIhDJGEQYQb871YIooRED5BwyU4ce-Jl/exec';
+
+            if (!isAuto) {
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+            }
+
+            const payload = {
+                name: iN.value.trim(),
+                sid: iI.value.trim() || "N/A",
+                pct: Math.round((score / data.length) * 100),
+                duration: document.getElementById('timer').innerText,
+                subject: "ICT - Productivity Tools (3.3.1.1)"
+            };
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                if (isAuto) {
+                    statusEl.innerText = "Results auto-processed successfully ✅";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-green-600 uppercase italic";
+                }
+                btn.innerText = "Processed ✅";
+                btn.classList.replace('bg-orange-500', 'bg-green-600');
+                btn.disabled = true;
+            }).catch(error => {
+                console.error("Error:", error);
+                if (isAuto) {
+                    statusEl.innerText = "Auto-submit failed. Please use manual button.";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-red-500 uppercase italic";
+                } else {
+                    btn.innerText = "Retry Submit";
+                    btn.disabled = false;
+                    alert("Submission failed. Check your connection.");
+                }
+            });
+        }
+
+        function restart() {
+            attempts++;
+            cur = 0;
+            score = 0;
+            history = [];
+            t = 0;
+
+            document.getElementById('timer').innerText = "00:00";
+            document.getElementById('auto-status').innerText = "Attempting automatic submission...";
+            document.getElementById('auto-status').className = "mt-4 text-[10px] font-bold text-slate-400 uppercase italic";
+            document.getElementById('submitBtn').innerText = "Manual Submit";
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').className = "bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all";
+
+            // Hide the results box and affiliate banner for the new attempt
+            document.getElementById('res-box').classList.add('hidden');
+            document.getElementById('affiliate-banner').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+
+            startTimer();
+            show();
+        }
+    </script>
+</body>
+</html>
